@@ -186,9 +186,9 @@ EMAIL_HOST = 'smtp.126.com'          # 126 专用服务器（smtp.163.com 也可
 EMAIL_PORT = 465                     # 465=SSL；若用 25 则必须配 TLS
 EMAIL_USE_SSL = True                 # 与 465 端口配对，二者必须一致
 EMAIL_USE_TLS = False                # SSL 模式下必须为 False
-EMAIL_HOST_USER = ''   # 登录账号（完整地址）
-EMAIL_HOST_PASSWORD = ''    # 不是登录密码！是 SMTP 授权码
-EMAIL_FROM = ''        # 必须与 EMAIL_HOST_USER 完全一致
+EMAIL_HOST_USER = ''   # 登录账号（完整地址），本地实际值放在 local_settings.py
+EMAIL_HOST_PASSWORD = ''    # 不是登录密码！是 SMTP 授权码，本地实际值放在 local_settings.py
+EMAIL_FROM = ''        # 必须与 EMAIL_HOST_USER 完全一致，本地实际值放在 local_settings.py
 DEFAULT_FROM_EMAIL = EMAIL_FROM      # Django 内部默认发件人，建议一起设
 
 # python -c "import smtplib; s=smtplib.SMTP_SSL('smtp.126.com',465);s.login('xpl226@126.com','RDjinC8rWA5NvdSM'); print('OK')"
@@ -197,3 +197,9 @@ DEFAULT_FROM_EMAIL = EMAIL_FROM      # Django 内部默认发件人，建议一�
 MEDIA_SERVER = 'http://123.57.194.168:8000'
 MEDIA_ROOT = os.path.join(BASE_DIR,'img').replace('\\', '/')
 MEDIA_URL = '/img/'
+
+# 本地私密配置（邮箱授权码等）放在 local_settings.py 中，不提交到 GitHub
+try:
+    from .local_settings import *  # noqa: F401,F403
+except ImportError:
+    pass

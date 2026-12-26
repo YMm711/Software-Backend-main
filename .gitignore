@@ -11,3 +11,6 @@ build
 *.pyc
 /.vscode/*
 /.idea/*
+.venv/
+__pycache__/
+zhenguo/local_settings.py
